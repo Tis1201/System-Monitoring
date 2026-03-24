@@ -22,4 +22,16 @@ export class AlertRule extends BaseEntity {
   isBreach(actualValue: number): boolean {
     return this.enabled && this.threshold.isBreach(actualValue);
   }
+
+  toJSON() {
+    return {
+      id: this.id,
+      createdAt: this.createdAt,
+      name: this.name,
+      metric: this.metric.value,
+      operator: this.threshold.operator,
+      thresholdValue: this.threshold.value,
+      enabled: this.enabled,
+    };
+  }
 }

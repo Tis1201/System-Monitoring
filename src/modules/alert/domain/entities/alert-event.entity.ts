@@ -15,3 +15,4 @@ export class AlertEvent extends BaseEntity {
     this.timestamp = Date.now();
   }
 }
+

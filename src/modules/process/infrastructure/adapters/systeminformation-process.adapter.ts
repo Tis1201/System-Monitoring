@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import * as si from 'systeminformation';
-import { ProcessRepositoryPort, SortBy } from '../../domain/ports/process.repository.port';
 import { SystemProcess } from '../../domain/entities/system-process.entity';
+import { ProcessRepositoryPort, SortBy } from '../../domain/ports/process.repository.port';
 
 @Injectable()
 export class SystemInformationProcessAdapter extends ProcessRepositoryPort {
@@ -12,7 +12,7 @@ export class SystemInformationProcessAdapter extends ProcessRepositoryPort {
       .sort((a, b) =>
         sortBy === 'cpu'
           ? b.cpu - a.cpu
-          : b.memVsz - a.memVsz,
+          : b.mem - a.mem,
       )
       .slice(0, limit)
       .map(

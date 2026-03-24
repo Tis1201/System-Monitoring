@@ -20,7 +20,7 @@ export class MetricsScheduler {
   @Cron('*/2 * * * * *')
   async collect(): Promise<void> {
     try {
-      const snapshot = await this.systemService.getSnapshot();
+      const snapshot = await this.systemService.collectAndCache();
 
       this.historyService.record(snapshot);
 
